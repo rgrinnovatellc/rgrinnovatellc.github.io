@@ -4,6 +4,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 
 report = json.loads(Path(sys.argv[1]).read_text())
 exit_code = int(os.environ["LYCHEE_EXIT"])
@@ -27,13 +28,14 @@ for source, entries in report["error_map"].items():
             failures.append(f"{source}: {url} ({status['text']})")
 # Retry transient transport and server errors separately, with a small request.
 for url in sorted(retry_urls):
-    retry = subprocess.run(
-        ["curl", "--ipv4", "--silent", "--show-error", "--location", "--max-redirs", "20",
-         "--proto", "=http,https", "--proto-redir", "=http,https", "--connect-timeout", "8",
-         "--max-time", "25", "--retry", "2", "--retry-max-time", "55", "--range", "0-1023", "--output", os.devnull,
-         "--write-out", "%{http_code}", "--", url],
-        capture_output=True, text=True,
-    )
+    with NamedTemporaryFile() as body:
+        retry = subprocess.run(
+            ["curl", "--ipv4", "--silent", "--show-error", "--location", "--max-redirs", "20",
+             "--proto", "=http,https", "--proto-redir", "=http,https", "--connect-timeout", "8",
+             "--max-time", "25", "--retry", "2", "--retry-max-time", "55", "--range", "0-1023", "--output", body.name,
+             "--write-out", "%{http_code}", "--", url],
+            capture_output=True, text=True,
+        )
     status = retry.stdout.strip()
     if retry.returncode == 0 and status == "403" and url in known:
         challenged.add(url)
