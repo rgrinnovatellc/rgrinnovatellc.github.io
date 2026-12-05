@@ -13,21 +13,24 @@ if exit_code not in (0, 2) or not report["successful"]:
 known = set(Path(__file__).with_name("publisher-challenges.txt").read_text().splitlines())
 failures = []
 challenged = set()
+timed_out = {entry["url"] for entries in report["timeout_map"].values() for entry in entries}
+retry_urls = set(timed_out)
 for source, entries in report["error_map"].items():
     for entry in entries:
         url = entry["url"]
         status = entry["status"]
         if status.get("code") == 403 and url in known:
             challenged.add(url)
+        elif status.get("code") in (408, 500, 502, 503, 504):
+            retry_urls.add(url)
         else:
             failures.append(f"{source}: {url} ({status['text']})")
-# Recheck timeouts with a small GET over IPv4. Require an actual HTTP response.
-timed_out = {entry["url"] for entries in report["timeout_map"].values() for entry in entries}
-for url in sorted(timed_out):
+# Retry transient transport and server errors separately, with a small request.
+for url in sorted(retry_urls):
     retry = subprocess.run(
         ["curl", "--ipv4", "--silent", "--show-error", "--location", "--max-redirs", "20",
          "--proto", "=http,https", "--proto-redir", "=http,https", "--connect-timeout", "8",
-         "--max-time", "25", "--range", "0-1023", "--output", os.devnull,
+         "--max-time", "25", "--retry", "2", "--retry-max-time", "55", "--range", "0-1023", "--output", os.devnull,
          "--write-out", "%{http_code}", "--", url],
         capture_output=True, text=True,
     )
@@ -37,7 +40,7 @@ for url in sorted(timed_out):
     elif retry.returncode == 0 and status.isdigit() and 200 <= int(status) < 300:
         print(f"Retry received HTTP {status}: {url}")
     else:
-        failures.append(f"{url}: retry after timeout failed (curl {retry.returncode}, HTTP {status}).")
+        failures.append(f"{url}: retry failed (curl {retry.returncode}, HTTP {status}).")
 
 if report["unknown"] or report["unsupported"] or (report["timeouts"] and not timed_out):
     failures.append("The scan reports an unresolved timeout, unknown status, or unsupported link.")

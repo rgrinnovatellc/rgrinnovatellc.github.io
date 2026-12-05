@@ -13,7 +13,6 @@ https://mitpress.mit.edu/9780262032704/
 https://www.acm.org/publications/policies/artifact-review-and-badging-current
 https://www.ams.org/journals/tran/1953-074-02/S0002-9947-1953-0053041-6/S0002-9947-1953-0053041-6.pdf
 https://www.army.mil/
-https://www.gnu.org/software/c-intro-and-ref/manual/c-intro-and-ref.html
 https://www.iso.org/standard/28245.html
 https://www.iso.org/standard/29237.html
 https://www.iso.org/standard/50372.html

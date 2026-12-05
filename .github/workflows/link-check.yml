@@ -36,7 +36,8 @@ jobs:
             --no-progress
             --accept 200..=299,429
             --max-retries 3
-            --host-concurrency 2
+            --host-concurrency 1
+            --host-request-interval 500ms
             --max-redirects 20
             --timeout 40
             --root-dir _site
