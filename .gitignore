@@ -1,5 +1,6 @@
 # Jekyll build files
 _site/
+/software/piano/
 .jekyll-cache/
 .sass-cache/
 

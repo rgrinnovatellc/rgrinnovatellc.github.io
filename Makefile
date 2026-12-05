@@ -7,6 +7,11 @@ TEX_ENGINE ?= pdflatex
 BASEURL ?=
 JEKYLL_CONFIG ?= _config.yml
 
+PIANO_RELEASE := piano-web-2026-12-04
+PIANO_SHA256 := 19c45aa802841291f33826f953d2d7e3018ec169f8150adae562be2c07b5ec1c
+PIANO_URL := https://github.com/rgrinnovatellc/rgrinnovatellc.github.io/releases/download/$(PIANO_RELEASE)/piano-course-web.tar.gz
+PIANO_STAMP := software/piano/.release-$(PIANO_SHA256)
+
 LINK_WORKFLOW := .github/workflows/link-check.yml
 PAGES_WORKFLOW := .github/workflows/jekyll.yml
 PAGES_REPOS ?= rgrinnovatellc/rgrinnovatellc.github.io uddhavpgautam/uddhavpgautam.github.io
@@ -48,10 +53,19 @@ help:
 install:
 	bundle install
 
-serve:
+# The public release contains the browser distribution produced by the private Music project.
+$(PIANO_STAMP):
+	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
+		curl --fail --location --silent --show-error --retry 3 "$(PIANO_URL)" -o "$$work/player.tar.gz"; \
+		printf '%s  %s\n' "$(PIANO_SHA256)" "$$work/player.tar.gz" | sha256sum --check --status; \
+		mkdir "$$work/player"; tar -xzf "$$work/player.tar.gz" -C "$$work/player"; \
+		test -s "$$work/player/index.html"; \
+		mkdir -p "$(@D)"; rsync -a --delete "$$work/player/" "$(@D)/"; touch "$@"
+
+serve: $(PIANO_STAMP)
 	$(BUNDLE_EXEC) rake serve
 
-build:
+build: $(PIANO_STAMP)
 	$(BUNDLE_EXEC) jekyll clean
 	$(BUNDLE_EXEC) jekyll build $(JEKYLL_BUILD_ARGS)
 
