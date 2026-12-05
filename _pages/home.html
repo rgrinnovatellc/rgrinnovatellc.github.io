@@ -57,7 +57,8 @@ image: /images/Uddhav.jpg
         </div>
 
         <div class="post-preview-grid">
-            {% for post in site.posts limit: 3 %}
+            {% assign recent_posts = site.posts | where_exp: "post", "post.archive_only != true" %}
+            {% for post in recent_posts limit: 3 %}
             <article class="post-preview-card surface-panel">
                 <p class="post-kicker">{{ post.date | date: '%B %d, %Y' }}</p>
                 <h3><a href="{{ post.reader_url | default: post.url | relative_url }}">{{ post.title }}</a></h3>

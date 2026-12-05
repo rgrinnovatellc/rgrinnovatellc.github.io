@@ -140,7 +140,8 @@ description: "Site structure and navigation."
     </div>
 </section>
 
-{% if site.posts.size > 0 %}
+{% assign recent_posts = site.posts | where_exp: "post", "post.archive_only != true" %}
+{% if recent_posts.size > 0 %}
 <section class="page-section surface-panel sitemap-card recent-writing-panel">
     <div class="section-heading-row">
         <div>
@@ -151,7 +152,7 @@ description: "Site structure and navigation."
     </div>
 
     <div class="post-preview-grid">
-        {% for post in site.posts limit:6 %}
+        {% for post in recent_posts limit:6 %}
         <article class="blog-post-item utility-post-card">
             <a href="{{ site.baseurl }}{{ post.url }}">
                 <i class="fa fa-file-text-o"></i> {{ post.title }}
