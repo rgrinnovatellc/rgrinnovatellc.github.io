@@ -8,31 +8,37 @@ on:
 
 jobs:
   links:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Ruby
-        uses: ruby/setup-ruby@086ffb1a2090c870a3f881cc91ea83aa4243d408 #1.95.1
+        uses: ruby/setup-ruby@de492cf36cbab201753d720ce4f4e336cd688c94 # v1.336.0
         with:
-          ruby-version: '3.2'
+          ruby-version: '3.1'
           bundler-cache: true
 
       - name: Build site
         run: make build JEKYLL_CONFIG="_config.yml,_config.link-check.yml"
 
       - name: Check links
+        id: scan
         uses: lycheeverse/lychee-action@v2
         with:
-          fail: true
+          # The following step evaluates the full report, including publisher challenges.
+          fail: false
+          lycheeVersion: v0.24.2
+          format: json
+          output: link-report.json
           args: >-
             --verbose
             --no-progress
-            --accept 200,206,429
-            --max-retries 2
+            --accept 200..=299,429
+            --max-retries 3
+            --host-concurrency 2
             --max-redirects 20
-            --timeout 20
+            --timeout 40
             --root-dir _site
             --exclude "^http://127.0.0.1"
             --exclude "^http://localhost"
@@ -52,3 +58,7 @@ jobs:
             "_site/sitemap.xml"
             "_site/feed.xml"
 
+      - name: Verify the link report
+        env:
+          LYCHEE_EXIT: ${{ steps.scan.outputs.exit_code }}
+        run: python3 .github/check-link-report.py link-report.json

@@ -12,8 +12,8 @@ PIANO_SHA256 := 19c45aa802841291f33826f953d2d7e3018ec169f8150adae562be2c07b5ec1c
 PIANO_URL := https://github.com/rgrinnovatellc/rgrinnovatellc.github.io/releases/download/$(PIANO_RELEASE)/piano-course-web.tar.gz
 PIANO_STAMP := software/piano/.release-$(PIANO_SHA256)
 
-BOOK_RELEASE := knowledgebase-web-2026-12-05.1
-BOOK_SHA256 := fbe7caaa2fdae42ef1be6ea1ab52d0ff48ca3056473142df0059f19dcfb1c2ea
+BOOK_RELEASE := knowledgebase-web-2026-12-05.2
+BOOK_SHA256 := adfb5a078677e5773e91e5d0bf0268715a1b49c7ded16edf199f64678efeaa8a
 BOOK_URL := https://github.com/rgrinnovatellc/rgrinnovatellc.github.io/releases/download/$(BOOK_RELEASE)/knowledgebase-html.zip
 BOOK_STAMP := blogs/knowledgebase/.release-$(BOOK_SHA256)
 
