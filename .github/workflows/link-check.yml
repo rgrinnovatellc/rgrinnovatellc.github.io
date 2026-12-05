@@ -41,6 +41,7 @@ jobs:
             --max-redirects 20
             --timeout 40
             --root-dir _site
+            --exclude "^data:font/ttf;base64,"
             --exclude "^http://127.0.0.1"
             --exclude "^http://localhost"
             --exclude "^https://www.viperdesignllc.com/?$"
