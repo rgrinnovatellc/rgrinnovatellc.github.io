@@ -123,6 +123,9 @@ include:
 exclude:
   - "Gemfile"
   - "Gemfile.lock"
+  - "Makefile"
+  - "README.md"
+  - "cv/*.tex"
   - "switch_theme.sh"
   - "tags"
   - "Rakefile"

@@ -85,8 +85,10 @@ serve: $(PIANO_STAMP) $(BOOK_STAMP)
 	$(BUNDLE_EXEC) rake serve
 
 build: $(PIANO_STAMP) $(BOOK_STAMP)
+	python3 .github/check-public-site.py --source
 	$(BUNDLE_EXEC) jekyll clean
 	$(BUNDLE_EXEC) jekyll build $(JEKYLL_BUILD_ARGS)
+	python3 .github/check-public-site.py _site
 
 clean:
 	$(BUNDLE_EXEC) jekyll clean
