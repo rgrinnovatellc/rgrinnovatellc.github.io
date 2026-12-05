@@ -8,7 +8,10 @@ BASEURL ?=
 JEKYLL_CONFIG ?= _config.yml
 
 PIANO_RELEASE := piano-web-2026-12-04
-PIANO_SHA256 := 19c45aa802841291f33826f953d2d7e3018ec169f8150adae562be2c07b5ec1c
+PIANO_BASE_SHA256 := 19c45aa802841291f33826f953d2d7e3018ec169f8150adae562be2c07b5ec1c
+PIANO_UPDATE_SHA256 := 753ab6b4c322a47457afb2348dba4624ecd7b3567aa773afdffd07b01ca16cdf
+PIANO_SHA256 := b02eeafa4248f5c2c2b97d0fc69f4206c4bb55dba382567f06e606149accd21a
+PIANO_BASE_ARCHIVE ?=
 PIANO_URL := https://github.com/rgrinnovatellc/rgrinnovatellc.github.io/releases/download/$(PIANO_RELEASE)/piano-course-web.tar.gz
 PIANO_STAMP := software/piano/.release-$(PIANO_SHA256)
 
@@ -58,14 +61,17 @@ help:
 install:
 	bundle install
 
-# The public release contains the browser distribution produced by the private Music project.
-$(PIANO_STAMP):
+# Restore the revised course from the existing public base and the checked update.
+$(PIANO_STAMP): _piano/restore.py _piano/piano-web-update.zst
 	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
-		curl --fail --location --silent --show-error --retry 3 "$(PIANO_URL)" -o "$$work/player.tar.gz"; \
-		printf '%s  %s\n' "$(PIANO_SHA256)" "$$work/player.tar.gz" | sha256sum --check --status; \
-		mkdir "$$work/player"; tar -xzf "$$work/player.tar.gz" -C "$$work/player"; \
-		test -s "$$work/player/index.html"; \
-		mkdir -p "$(@D)"; rsync -a --delete "$$work/player/" "$(@D)/"; touch "$@"
+		base="$(PIANO_BASE_ARCHIVE)"; \
+		if [ -z "$$base" ]; then \
+			base="$$work/player.tar.gz"; \
+			curl --fail --location --silent --show-error --retry 3 "$(PIANO_URL)" -o "$$base"; \
+		fi; \
+		python3 _piano/restore.py "$$base" _piano/piano-web-update.zst \
+			"$(PIANO_BASE_SHA256)" "$(PIANO_UPDATE_SHA256)" "$(PIANO_SHA256)" "$(@D)"; \
+		touch "$@"
 
 # Both mirrors serve the same checked browser distribution at this stable URL.
 $(BOOK_STAMP):
