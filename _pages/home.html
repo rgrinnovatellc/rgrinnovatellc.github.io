@@ -60,9 +60,9 @@ image: /images/Uddhav.jpg
             {% for post in site.posts limit: 3 %}
             <article class="post-preview-card surface-panel">
                 <p class="post-kicker">{{ post.date | date: '%B %d, %Y' }}</p>
-                <h3><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+                <h3><a href="{{ post.reader_url | default: post.url | relative_url }}">{{ post.title }}</a></h3>
                 <p>{{ post.excerpt | strip_html | normalize_whitespace | truncate: 170 }}</p>
-                <a class="text-link" href="{{ post.url | relative_url }}">Read article</a>
+                <a class="text-link" href="{{ post.reader_url | default: post.url | relative_url }}">{{ post.read_label | default: 'Read article' }}</a>
             </article>
             {% endfor %}
         </div>
