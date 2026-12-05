@@ -1,6 +1,7 @@
 """Check Lychee's results and explicitly report publisher access challenges."""
 import json
 import os
+import subprocess
 import sys
 from pathlib import Path
 
@@ -20,12 +21,27 @@ for source, entries in report["error_map"].items():
             challenged.add(url)
         else:
             failures.append(f"{source}: {url} ({status['text']})")
-for source, entries in report["timeout_map"].items():
-    failures.extend(f"{source}: {entry['url']} (timeout)" for entry in entries)
+# Recheck timeouts with a small GET over IPv4. Require an actual HTTP response.
+timed_out = {entry["url"] for entries in report["timeout_map"].values() for entry in entries}
+for url in sorted(timed_out):
+    retry = subprocess.run(
+        ["curl", "--ipv4", "--silent", "--show-error", "--location", "--max-redirs", "20",
+         "--proto", "=http,https", "--proto-redir", "=http,https", "--connect-timeout", "8",
+         "--max-time", "25", "--range", "0-1023", "--output", os.devnull,
+         "--write-out", "%{http_code}", "--", url],
+        capture_output=True, text=True,
+    )
+    status = retry.stdout.strip()
+    if retry.returncode == 0 and status == "403" and url in known:
+        challenged.add(url)
+    elif retry.returncode == 0 and status.isdigit() and 200 <= int(status) < 300:
+        print(f"Retry received HTTP {status}: {url}")
+    else:
+        failures.append(f"{url}: retry after timeout failed (curl {retry.returncode}, HTTP {status}).")
 
-if any(report[key] for key in ("timeouts", "unknown", "unsupported")):
-    failures.append("The scan reports a timeout, unknown status, or unsupported link.")
-if (exit_code or report["errors"]) and not report["error_map"]:
+if report["unknown"] or report["unsupported"] or (report["timeouts"] and not timed_out):
+    failures.append("The scan reports an unresolved timeout, unknown status, or unsupported link.")
+if (exit_code or report["errors"]) and not (report["error_map"] or timed_out):
     failures.append("The scan failed without identifying the affected link.")
 print(f"{report['total']} link occurrences checked, {report['successful']} successful.")
 for url in sorted(challenged):
