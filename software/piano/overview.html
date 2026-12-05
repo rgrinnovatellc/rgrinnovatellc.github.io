@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#143835">
+<meta name="description" content="Explore a piano course for reading, rhythm and harmony. Try the first eight lessons with piano sound, printed music and moving finger guides.">
+<title>Explore Piano · Free course introduction</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#122f2e;--body:#2d4443;--teal:#124b45;--sea:#0d5951;--paper:#faf8f1;--rule:#c7d0c7;--gold:#d4a559;--serif:Georgia,"Times New Roman",serif}
+html{scroll-padding-top:1.5rem}
+body{margin:0;background:var(--paper);color:var(--body);font:1rem/1.6 system-ui,sans-serif}
+a{color:var(--sea);text-underline-offset:.18em}
+a:focus-visible,summary:focus-visible,video:focus-visible{outline:3px solid #a9510c;outline-offset:4px}
+.skip{position:absolute;top:.5rem;left:.5rem;transform:translateY(-165%);background:white;padding:.6rem;z-index:4}
+.skip:focus{transform:none}
+header{border-bottom:1px solid var(--rule)}
+.wrap{width:min(69rem,calc(100% - 3rem));margin-inline:auto}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4.2rem}
+.brand{font-family:var(--serif);font-weight:bold;font-size:1.25rem;text-decoration:none;white-space:nowrap;color:var(--ink)}
+nav{display:flex;flex-wrap:wrap;gap:1.15rem}nav a{font-size:.9rem;color:var(--body);text-decoration:none;padding:.6rem 0}
+.hero{background:#143835;color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(12rem,.6fr);align-items:center;gap:clamp(1rem,5vw,6rem);padding-block:clamp(2.2rem,6vw,4.5rem)}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);font-weight:normal;line-height:1.16;margin:0}
+h1{color:#fff;font-size:clamp(2.8rem,6.2vw,5.4rem);letter-spacing:-.045em}
+h1 span{display:block;font-size:.51em;line-height:1.22;margin-top:.26em;letter-spacing:-.032em}
+.hero p{color:#e2ebe5;font-size:1.11rem;max-width:40rem;margin:1.3rem 0 1.6rem}
+.cover{justify-self:center;display:block;width:min(100%,14.8rem);height:auto;box-shadow:8px 12px 0 #0c2826,0 8px 22px #0f2c29;border:1px solid #52716a}
+.actions{display:flex;flex-wrap:wrap;gap:.7rem;align-items:center}
+.button{display:inline-flex;justify-content:center;align-items:center;min-height:46px;padding:.65rem 1rem;font-weight:650;border-radius:5px;background:#f4cc80;color:#24352d;text-decoration:none}
+.button:hover{background:#ffe1a6}
+.hero .secondary{border:1px solid #aac2b7;color:white;background:transparent}.hero .secondary:hover{background:#244842}
+section.content{padding-block:clamp(1.9rem,4vw,3.2rem);border-bottom:1px solid var(--rule)}
+h2{font-size:clamp(1.8rem,3.7vw,2.65rem);letter-spacing:-.032em}
+h3{font-size:1.28rem;font-weight:bold;margin:0 0 .35rem}
+p{max-width:69ch}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.18fr);gap:clamp(1.5rem,4vw,4rem);align-items:start}
+.demo video{width:100%;height:auto;display:block;border:1px solid var(--rule);background:var(--ink)}
+figure{margin:0}figcaption{font-size:.88rem;color:var(--body);margin-top:.45rem}
+.pages{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:1.5rem;margin-top:1.3rem}
+.pages img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+.pages figcaption{font-size:1rem;margin-top:.8rem}.pages figcaption p{margin:.3rem 0}
+.contents{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 2rem;margin:1.15rem 0 0}
+.contents article{border-top:1px solid var(--rule);padding:1.05rem 0}
+.contents p,.contents h3{margin:.18rem 0}
+.contents a,.jump{font-weight:650}
+details{border-top:1px solid var(--rule);padding:.8rem 0}
+details:first-of-type{margin-top:1rem}
+summary{cursor:pointer;color:var(--ink);font-weight:650}
+li+li{margin-top:.45rem}
+footer{padding:1.4rem 0 2rem;font-size:.9rem}
+@media(max-width:640px){.wrap{width:calc(100% - 2rem)}header .wrap{align-items:flex-start;flex-direction:column;gap:0;padding:.7rem 0}nav{gap:.9rem}nav a{padding:.18rem 0}.hero .wrap{grid-template-columns:minmax(0,1fr) minmax(4.3rem,25%);align-items:start;gap:.6rem}.hero p,.hero .actions{grid-column:1/-1}.hero .intro{display:contents}.cover{grid-column:2;grid-row:1}.hero h1{grid-column:1}.hero p{margin:.5rem 0}.hero .actions{margin-top:.65rem}.contents,.split{grid-template-columns:minmax(0,1fr)}}
+@media print{header,video,footer,.actions{display:none}.hero{color:var(--ink);background:white}.hero h1,.hero p{color:var(--ink)}.cover{width:6rem;box-shadow:none}.wrap{width:100%}section.content{padding:.8rem 0;break-inside:avoid}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to course</a>
+<header><div class="wrap"><a class="brand" href="#main">Piano Course</a><nav aria-label="Course overview"><a href="#practice">At the piano</a><a href="#edition">Complete edition</a><a href="#curriculum">Curriculum</a></nav></div></header>
+<main id="main">
+<section class="hero"><div class="wrap"><div class="intro"><h1>Piano<span>Reading, Theory, and Performance</span></h1><p>Start with two black keys and the C beside them. Work toward reading both staves, hearing a chord change, and playing independent rhythms with your hands.</p><div class="actions"><a class="button" href="introduction/index.html#lesson/1">Try eight free lessons</a><a class="button secondary" href="#edition">Explore the complete edition</a></div></div><img class="cover" width="410" height="441" src="overview-media/63d79879b399231d.png" alt="Keyboard illustration and title from the textbook cover"></div></section>
+<div class="wrap">
+<section id="practice" class="content split"><div><h2>Count through a held note</h2><p>In Lesson 3, the left hand marks four beats. The right hand holds C over the first two. Say the count aloud and predict when D will enter. Then play the example and compare.</p><p><a class="jump" href="introduction/index.html#lesson/3">Practice Lesson 3</a></p></div>
+<figure class="demo"><video controls playsinline preload="none" aria-label="Lesson 3 walkthrough" poster="overview-media/5b0919c9213690b0.jpeg"><source src="Lesson-3-Walkthrough.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="Lesson-3-Walkthrough.vtt"></video><figcaption>Follow a 57-second practice session from the textbook to the four-tap exercise. <a href="Lesson-3-Walkthrough.txt">Read the walkthrough transcript</a></figcaption></figure></section>
+<section class="content" id="pages"><h2>Open the book</h2><div class="pages"><figure><a href="Piano-Textbook-Excerpt.pdf?v=a38579e775cc789b#page=4" target="_blank" rel="noopener" aria-label="Open printed page 4 in your PDF reader"><img loading="lazy" alt="" src="overview-media/8cd1151f1a7e8642.webp"></a><figcaption><h3>Count through a held note</h3><p>Use the note-value chart to count two quarter-note beats during one half note.</p><a href="Piano-Textbook-Excerpt.pdf?v=a38579e775cc789b#page=4">Open PDF · printed page 4</a></figcaption></figure><figure><a href="Piano-Textbook-Excerpt.pdf?v=a38579e775cc789b#page=9" target="_blank" rel="noopener" aria-label="Open printed page 9 in your PDF reader"><img loading="lazy" alt="" src="overview-media/ecf454826d51afc6.webp"></a><figcaption><h3>Read between the clefs</h3><p>Locate C3 and C4. Follow each hand when it takes over the line.</p><a href="Piano-Textbook-Excerpt.pdf?v=a38579e775cc789b#page=9">Open PDF · printed page 9</a></figcaption></figure><figure><a href="Piano-Textbook-Excerpt.pdf?v=a38579e775cc789b#page=14" target="_blank" rel="noopener" aria-label="Open printed page 126 in your PDF reader"><img loading="lazy" alt="" src="overview-media/205ecf73221180f8.webp"></a><figcaption><h3>Trace a scale with both hands</h3><p>Compare the finger numbers as the two C major scales rise an octave apart.</p><a href="Piano-Textbook-Excerpt.pdf?v=a38579e775cc789b#page=14">Open PDF · printed page 126</a></figcaption></figure></div></section>
+<section class="content" id="edition"><h2>Inside the complete edition</h2><div class="contents">
+<article><h3>Textbook and reading studies</h3><p>70 lessons, 20 original studies and 8 checkpoints across 232 pages. The practice pack includes an editable MusicXML score and a MIDI file for every reading study.</p><p>Try Study 1, “Five notes, one pulse”. <a download href="Reading studies/S01 Five notes, one pulse.musicxml">Editable score (MusicXML)</a> · <a download href="Reading studies/S01 Five notes, one pulse.mid">Piano playback (MIDI)</a></p></article>
+<article><h3>Practice in your browser</h3><p>Follow the score, listen to each part and watch the fingering. Slow a passage down, isolate a hand, or loop a few bars.</p><p>Purchases are not open yet.</p></article>
+<article><h3>Song companion and practice files</h3><p>The 40-page companion has 18 numbered tracks, including alternate settings. The practice pack includes MP3, MIDI and MusicXML. The player has 30 numbered arrangements and additional editions.</p></article>
+<article><h3>Fingering guide and key atlas</h3><p>Follow the fingers in the 123-page guide. In the textbook and player, the 24-key atlas shows the scale and seven triads in each key, with three positions for every triad.</p></article>
+</div></section>
+<section class="content split"><div><h2>Follow two independent hands</h2><p>In Study 15, listen for the upper D held through bar 4 while the bass plays D, A, D. Then watch the finger guide move to the next line.</p></div><figure class="demo"><video controls playsinline preload="none" aria-label="Study 15, two lines with their own direction" poster="overview-media/73fdbf29a8e7e005.jpeg"><source src="Study-15-Demo.mp4" type="video/mp4"><track kind="captions" srclang="en" label="English" src="Study-15-Demo.vtt"></video><figcaption>Study 15, printed page 43. The highlighted notes and fingers follow the piano for 15 seconds. </figcaption></figure></section>
+<section class="content split" id="curriculum"><div><h2>From the first note to a performance</h2><p>Take the opening lessons in order if you are new to reading. If you already play, use a checkpoint to find a passage that needs work.</p><p><a class="jump" href="introduction/index.html#lessons">Open the lesson sequence</a></p></div><div><details><summary>1. Starting at the keyboard</summary><p>Finding the notes, keeping a pulse, and reading the grand staff.</p><ul><li>First sounds and notation</li><li>Reading the grand staff</li></ul></details><details><summary>2. Intervals, scales, keys, and time</summary><p>Measuring distance between notes and building the major scale.</p><ul><li>Intervals and the major scale</li><li>Key signatures and rhythmic reading</li></ul></details><details><summary>3. Minor keys, triads, and coordination</summary><p>Relative and parallel minor, chords from stacked thirds, two hands as one player.</p><ul><li>Minor scales and triads</li><li>Coordination and musical layers</li></ul></details><details><summary>4. Diatonic harmony and practical musicianship</summary><p>Seven chords from one scale, and the skills that keep music moving.</p><ul><li>Diatonic harmony at the keyboard</li><li>Pedal, navigation, and sight-reading</li><li>Transposition and a first composition</li><li>Independent musicianship</li></ul></details><details><summary>5. Tonal and chromatic harmony</summary><p>Seventh chords, voice leading, and chords that leave the key.</p><ul><li>Intervals, seventh chords, and cadences</li><li>Voice leading and tonal expansion</li><li>Chromatic harmony and modulation</li></ul></details><details><summary>6. Form, counterpoint, and texture</summary><p>How motives grow into phrases, forms, and independent lines.</p><ul><li>Motives, phrases, and forms</li><li>Counterpoint and independent voices</li></ul></details><details><summary>7. Modes, jazz, and the complete musician</summary><p>Other pitch systems, jazz practice, and performance from analysis.</p><ul><li>Modes, blues, and jazz function</li><li>Extensions, voicings, and improvisation</li><li>Pitch beyond major and minor</li><li>Analysis, rhythm, and performance</li></ul></details></div></section>
+<section class="content" id="devices"><h2>Using the course</h2>
+<details open><summary>What do I need?</summary><p>Use a piano or keyboard for physical practice. Use a current browser and allow sound for playback. The online player loads practice files as you open them. On a computer, the downloaded free introduction works offline after extraction. External references open online.</p></details>
+<details><summary>What does the player check?</summary><p>Try the notes checks the pitches you enter with on-screen or computer keys. Tap rhythm compares the time between attacks. For touch, balance, release and physical comfort, listen to your instrument and compare your playing with the score.</p></details>
+<details><summary>How do I print music for the piano stand?</summary><p>For the books, choose Actual size on A4 or Fit on US Letter to keep the page numbers and margins. Choose grayscale when printing without color. Tracks 03, 05, 11 and 12 have page turns during continuous playing. The practice pack includes an editable MusicXML score for each track. In MuseScore Studio, the supplied scores for 11 and 12 fit on one A4 page each. Print 03 and 05 single-sided and place their two pages side by side.</p></details>
+<details><summary>How should I practice?</summary><p>Choose one bar and one task. Count or sing it before listening. Play it slowly on your instrument, isolate the first mismatch, then bring back the surrounding bar. On another day, try the same passage before replaying the reference.</p></details>
+<details><summary>What is in the free introduction?</summary><p>The first eight lessons, two original reading studies, the C major atlas and their textbook excerpt. To practice offline, extract the ZIP and open Piano-Introduction.html. Open Piano-Course-Overview.html in the same folder for the videos and printable excerpt.</p></details>
+<a href="Piano-Course-Introduction.zip?v=989cfd2cc163daf2">Download the free introduction for offline practice (12.6 MB)</a>
+</section></div></main>
+<footer class="wrap">Course © 2026 Uddhav P. Gautam · RGR Innovate LLC</footer>
+</body></html>

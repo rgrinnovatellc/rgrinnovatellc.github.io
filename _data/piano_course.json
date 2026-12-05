@@ -1,0 +1,10 @@
+{
+  "mode": "introduction",
+  "asset": "piano-course-web.tar.gz",
+  "sha256": "b33852b1c47192231397d5e060c86afa387fb0762a0fd55c7739fef53d46e7bc",
+  "archive_sha256": "b33852b1c47192231397d5e060c86afa387fb0762a0fd55c7739fef53d46e7bc",
+  "site_sha256": "3c71ce4e863f67cd13cb9b451cbe72ce550a7c1572efb17c4d987542d0e9c8cc",
+  "bytes": 34591878,
+  "files": 104,
+  "checkout_url": null
+}

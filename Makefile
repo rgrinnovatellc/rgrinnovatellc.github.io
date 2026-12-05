@@ -7,14 +7,6 @@ TEX_ENGINE ?= pdflatex
 BASEURL ?=
 JEKYLL_CONFIG ?= _config.yml
 
-PIANO_RELEASE := piano-web-2026-12-04
-PIANO_BASE_SHA256 := 19c45aa802841291f33826f953d2d7e3018ec169f8150adae562be2c07b5ec1c
-PIANO_UPDATE_SHA256 := 753ab6b4c322a47457afb2348dba4624ecd7b3567aa773afdffd07b01ca16cdf
-PIANO_SHA256 := b02eeafa4248f5c2c2b97d0fc69f4206c4bb55dba382567f06e606149accd21a
-PIANO_BASE_ARCHIVE ?=
-PIANO_URL := https://github.com/rgrinnovatellc/rgrinnovatellc.github.io/releases/download/$(PIANO_RELEASE)/piano-course-web.tar.gz
-PIANO_STAMP := software/piano/.release-$(PIANO_SHA256)
-
 BOOK_RELEASE := knowledgebase-web-2026-12-05.4
 BOOK_SHA256 := 4247142f2cf0b611427381277328e8e3618f8d746d2f9b74f3d767994d547dd2
 BOOK_URL := https://github.com/rgrinnovatellc/rgrinnovatellc.github.io/releases/download/$(BOOK_RELEASE)/knowledgebase-html.zip
@@ -61,18 +53,6 @@ help:
 install:
 	bundle install
 
-# Restore the revised course from the existing public base and the checked update.
-$(PIANO_STAMP): _piano/restore.py _piano/piano-web-update.zst
-	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
-		base="$(PIANO_BASE_ARCHIVE)"; \
-		if [ -z "$$base" ]; then \
-			base="$$work/player.tar.gz"; \
-			curl --fail --location --silent --show-error --retry 3 "$(PIANO_URL)" -o "$$base"; \
-		fi; \
-		python3 _piano/restore.py "$$base" _piano/piano-web-update.zst \
-			"$(PIANO_BASE_SHA256)" "$(PIANO_UPDATE_SHA256)" "$(PIANO_SHA256)" "$(@D)"; \
-		touch "$@"
-
 # Both mirrors serve the same checked browser distribution at this stable URL.
 $(BOOK_STAMP):
 	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
@@ -81,14 +61,15 @@ $(BOOK_STAMP):
 		unzip -q "$$work/book.zip" -d "$$work/book"; test -s "$$work/book/index.html"; \
 		mkdir -p "$(@D)"; rsync -a --delete "$$work/book/" "$(@D)/"; touch "$@"
 
-serve: $(PIANO_STAMP) $(BOOK_STAMP)
+serve: $(BOOK_STAMP)
 	$(BUNDLE_EXEC) rake serve
 
-build: $(PIANO_STAMP) $(BOOK_STAMP)
+build: $(BOOK_STAMP)
 	python3 .github/check-public-site.py --source
 	$(BUNDLE_EXEC) jekyll clean
 	$(BUNDLE_EXEC) jekyll build $(JEKYLL_BUILD_ARGS)
 	python3 .github/check-public-site.py _site
+	python3 .github/check-piano-site.py _site "$(BASEURL)"
 
 clean:
 	$(BUNDLE_EXEC) jekyll clean

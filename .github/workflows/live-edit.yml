@@ -37,7 +37,9 @@ jobs:
         run: bundle exec jekyll build
 
       - name: Check published files
-        run: python3 .github/check-public-site.py _site
+        run: |
+          python3 .github/check-public-site.py _site
+          python3 .github/check-piano-site.py _site
 
   feedback:
     needs: build

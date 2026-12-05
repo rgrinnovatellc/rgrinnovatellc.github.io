@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0c514f">
+<title>Piano Course</title>
+<link rel="stylesheet" href="style.css?v=9cdd1bc134329535">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the lesson</a>
+<header><div class="wrap">
+<a class="brand" href="#library" aria-label="Piano Course introduction home"><svg width="34" height="34" aria-hidden="true" viewBox="0 0 36 36"><rect x="1" y="1" width="34" height="34" rx="7" fill="#0c514f"/><path fill="white" d="M7 8h5v13h2v7H7zM15 8h6v13h.6v7h-7v-7h.4zM24 8h5v20h-7v-7h2z"/></svg>Piano Course</a>
+<button id="search" aria-label="Search course"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15l7 7"/></svg><span>Search</span></button>
+<nav aria-label="Course"><a href="#lessons">Lessons</a><a href="#studies">Studies</a><a href="#atlas">Key atlas</a><a href="#library">Introduction</a></nav>
+</div></header>
+<main id="main" tabindex="-1"><p>Opening Piano Course… If this message stays on screen, enable JavaScript and use an updated browser or Android System WebView.</p></main>
+<footer class="courseFooter" aria-label="About Piano Course">
+  <p><a href="../overview.html">View the course overview</a></p>
+  <p id="courseCopyright"></p>
+  <p>Developed and maintained by <a href="https://uddhavpgautam.github.io/">Uddhav P. Gautam</a> · RGR Innovate LLC</p>
+</footer>
+<dialog id="finder" aria-labelledby="finderTitle"><div class="row"><h2 id="finderTitle">Search the course</h2><button data-act="close">Close</button></div><input type="search" autofocus autocapitalize="none" autocorrect="off" spellcheck="false" aria-label="Search lessons, pieces, keys and terms" placeholder="Try “middle C” or “Lesson 3”"><section id="results"></section></dialog>
+<dialog id="sync" aria-labelledby="syncTitle">
+  <div class="row"><h2 id="syncTitle">Sync sound and lights</h2><button data-act="close">Cancel</button></div>
+  <p>Use your usual speakers or headphones. Each piano note should start as the circle lights up.</p>
+  <div class="syncTrial"><span id="syncLight" aria-hidden="true"></span><button class="play" id="syncTest">Play six notes</button></div>
+  <p>Sound first? Choose earlier lights. Light first? Choose later lights. Replay to compare.</p>
+  <div class="syncSteps"><button id="earlier">Earlier lights</button><button id="later">Later lights</button></div>
+  <p id="syncValue" role="status"></p>
+  <div class="actions"><button id="resetSync">Reset</button><button class="primary" id="applySync">Use this timing</button></div>
+  <small id="syncHint">This adjusts the screen only. It cannot remove touch or Bluetooth delay. Check again after changing audio devices.</small>
+</dialog>
+<dialog id="zoom" aria-label="Enlarged notation or diagram"><button data-act="close">Close</button><section id="zoomTransport" hidden></section><div></div><section class="handGuide" id="zoomHands" hidden></section></dialog>
+<script>if (!String.prototype.replaceAll) String.prototype.replaceAll = function(a,b){return this.split(a).join(b);};</script>
+<script src="data.js?v=5865377a2e35d3d3"></script>
+
+<script src="samples.js?v=895707d7fa25527f"></script>
+<script src="music.js?v=254649c7a2995b8a"></script>
+<script src="reading.js?v=7978dbf90b3e4116"></script>
+<script src="sound.js?v=cd4e3cf2664fc69d"></script>
+<script src="labs.js?v=e2541cd2733a3aa8"></script>
+<script src="anchors.js?v=cff004b3492b7b19"></script>
+<script src="follow.js?v=ff7ef7468fc03060"></script>
+<script src="motion.js?v=d6bef25536a0b1f3"></script>
+<script src="hands.js?v=041bf1fed20ccd91"></script>
+<script src="marks.js?v=7822820c430f6557"></script>
+<script src="app.js?v=fefc058d396b278c"></script>
+<style>
+#reader{width:min(1180px,98%);max-width:98%;height:96vh;max-height:96vh;padding:0;border-radius:14px;background:#e3eae7}
+#reader[open]{display:flex;flex-direction:column;position:fixed;top:0;left:0;right:0;bottom:0;margin:auto}
+#reader .tools #pageNo{margin:0}
+#reader .spread{min-height:0}
+#reader .tools{background:white;display:flex;align-items:center;gap:8px;padding:10px 16px;flex-wrap:wrap}
+#reader .tools>*{min-height:38px}
+#reader .tools label{display:flex;align-items:center;gap:6px}
+#reader select{min-width:0;max-width:min(42vw,350px)}
+#reader input{width:5em;padding:4px}
+#reader .audition{background:var(--teal);color:white}
+#reader .audition[hidden]{display:none}
+#reader .spread{flex:1;overflow:auto;overscroll-behavior:contain;text-align:center;padding:12px;overflow-anchor:none}
+#reader .spread:focus-visible{outline-offset:-4px}
+#readerControls{display:contents}
+#reader.readingText #readerControls{display:block;flex:none;max-height:46%;overflow:auto;overscroll-behavior:contain}
+#reader.readingText #readerControls:focus-visible{outline-offset:-4px}
+#reader.readingText>#pageScore,#reader.readingText>#pageHands{display:none}
+#reader .pageViews{order:1;min-height:0;flex:1;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr)}
+#reader #readPageText{grid-area:1/1;margin:0;padding:6px 16px;border:0;border-block:1px solid var(--line);border-radius:0;text-align:left;color:var(--teal);background:white}
+#reader #readPageText:before{content:'';display:inline-block;width:.45em;height:.45em;margin-right:.65em;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(-45deg)}
+#reader #readPageText[aria-expanded=true]:before{transform:translateY(-.15em) rotate(45deg)}
+#reader #readPageText:focus-visible,#pageTextContent:focus-visible{outline-offset:-4px}
+#reader #pageTextContent,#reader .spread{grid-area:2/1}
+#reader #pageTextContent{min-height:0;overflow:auto;overscroll-behavior:contain;background:var(--paper);color:var(--ink);padding:12px clamp(14px,4vw,40px)}
+#reader #pageTextContent p{max-width:76ch;margin:0 auto 12px}
+#reader #pageTranscript{white-space:pre-line;overflow-wrap:anywhere}
+#sheet{position:relative;width:min(830px,100%);margin:0 auto;box-shadow:0 2px 8px #213f3826;background:#fff}
+#paper{position:relative;width:100%}
+#remainder{position:absolute;left:0;width:100%;height:auto;pointer-events:none}
+#inlay{position:absolute;left:0;width:100%;background:#faf9f5}
+#inlay #pageHands{position:sticky;left:0}
+#reader #pageHands[data-display=motion]{--handWidth:clamp(245px,34vw,370px)}
+@media(max-width:680px){#reader #pageHands[data-display=motion]{--handWidth:clamp(170px,53vw,270px)}}
+@media(max-height:510px){#reader #pageHands[data-display=motion]{--handWidth:190px}}
+
+#paper>img{width:100%;display:block;height:auto}
+#reader #leave{margin-left:auto}
+#readingCue{font-size:.9rem;display:flex;align-items:center;font-variant-numeric:tabular-nums;flex:1;min-width:95px}
+#reader #followPage{color:#fff;border:1px solid #8eb9b4;background:transparent}
+#reader #followPage[aria-pressed=true]{color:#073c34;background:#bcf2de;border-color:#bcf2de}
+#reader #followPage[aria-pressed=true]:before{content:'✓ '}
+#reader #readPlay{min-width:83px}
+#reader .audition #holdPage{background:var(--gold);border:1px solid var(--gold);color:var(--ink);font-weight:800;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#reader .audition #holdPage:before{content:'';box-sizing:border-box;width:11px;height:14px;border-inline:4px solid currentColor}
+#reader .audition #holdPage.resume:before{width:0;border:7px solid transparent;border-left:11px solid currentColor;margin-right:-7px}
+#reader .audition #holdPage[hidden],#reader #pagePause[hidden]{display:none}
+#reader .audition #holdPage:not([hidden])+#readPlay{background:transparent;color:white;border:1px solid #8eb9b4;min-width:0;padding-inline:12px}
+#reader #pagePause{display:flex;gap:8px 14px;align-items:center;justify-content:space-between;flex-wrap:wrap;flex:none;background:#fff7e6;color:var(--ink);border-bottom:1px solid #e3c490;padding:8px 16px;line-height:1.35;font-size:.93rem;font-variant-numeric:tabular-nums}
+#pagePause .pauseDetails{flex:1 1 215px}
+#pagePause .pauseDetails strong,#pagePause .pauseDetails span{display:block}
+#pagePause .pauseActions{display:flex;gap:6px}
+#reader #pagePause button{min-height:38px;padding:6px 10px}
+#reader #pageLocation{flex:1 0 100%;width:100%;font:inherit;background:white;cursor:text;margin:0}
+#reader #pageLocation[hidden]{display:none}
+#pageTimeline{display:flex;align-items:center;gap:12px;flex:none;padding:0 16px 4px;background:var(--teal);color:white;font-size:.83rem;line-height:1.25;font-variant-numeric:tabular-nums}
+#reader #pageSeek{flex:1;min-width:0;width:100%;height:32px;min-height:0;margin:0;padding:0;accent-color:var(--gold);cursor:pointer;touch-action:pan-y}
+#pageTime{white-space:nowrap}
+#pageScore{background:white;overflow:auto;border-bottom:1px solid #aebcb6;max-height:30vh}
+#pageScore .tracked{margin:auto;width:clamp(450px,75%,840px)}
+#pageScore img{width:100%}
+#reader .lit.note:before{border-width:2.5px}
+#paper .lit.diagram:before{border-width:2.5px}
+#reader #pageMusic{flex:0 1 auto;text-overflow:ellipsis}
+#reader .audition #openActivity{white-space:nowrap}
+#reader .spread{order:1}
+#reader>#pageHands{order:0}
+#reader #pageScore .tracked{max-width:1000px}
+#reader .tools.audition{min-height:0}
+#reader #pageScore{flex-shrink:0}
+#reader #pageScore .tracked{min-width:355px}
+@media(max-width:900px){
+#reader #pageMusic{max-width:33vw}
+#reader .tools #handSwitch{order:3}
+#reader #readingCue{font-size:.81rem}
+#reader #pageHands{--handWidth:205px}
+}
+@media(max-width:510px){
+#reader #pageHands{--handWidth:clamp(167px,50vw,203px)}
+#reader .tools.audition{display:grid;grid-template-columns:auto auto 1fr auto;gap:4px}
+#reader .tools.audition #pageMusic{min-width:0;width:100%;max-width:none}
+#reader .tools.audition #pageSpeed{width:70px;padding-inline:3px;grid-column:4}
+#reader .tools.audition #followPage{order:4;grid-column:1/3;grid-row:2}
+#reader .tools.audition #handSwitch{grid-column:3;grid-row:2;justify-self:start}
+#reader .tools.audition #openActivity{grid-column:4;grid-row:2}
+#reader .tools.audition #readingCue{display:none}
+#reader .tools.audition #holdPage[hidden]+#readPlay+#pageMusic{grid-column:2/4}
+#reader .tools.audition>*{min-height:35px}
+}
+@media(max-height:510px) and (orientation:landscape){
+#reader #pageHands{--handWidth:155px;max-height:107px;padding-top:4px}
+#reader #pageScore{max-height:36vh}
+#reader #pageScore .tracked{width:395px}
+#reader .fingerList strong{font-size:.7rem;margin-bottom:0}
+#reader .fingerList .fingerNote{display:inline-flex;gap:3px;margin-right:4px}
+#reader .fingerList .fingerName{display:none}
+#reader .fingerList small{display:block}
+}
+@media(max-width:800px){
+#pageTimeline{padding:0 8px 2px;gap:8px;font-size:.76rem}
+#reader #pagePause{padding:6px 8px;gap:5px 8px;font-size:.8rem}
+#reader #pagePause button{padding:5px 9px}
+#reader .audition #holdPage:not([hidden])+#readPlay{padding-inline:7px}
+#reader{border-radius:6px;margin:auto}
+#reader .tools{padding:6px;gap:5px;font-size:.78rem}
+#reader button,#reader .btn,#reader select{font-size:.8rem;padding:6px 8px}
+#reader .spread{padding:4px}
+#reader .tools label{gap:2px}
+#reader #leave{margin-left:0}
+#reader #readPlay{min-width:62px}
+#reader #pageMusic{flex:1 1 38%;max-width:none;width:0}
+#reader #pageSpeed{width:72px}
+#reader #followPage{order:4}
+#readingCue{font-size:.8rem;order:5;min-width:75px;justify-content:center}
+#reader #openActivity{order:6}
+#reader #folio{display:none!important}
+#reader #pageNo{width:3.8em}
+#reader .tools #size{font-size:0}
+#reader #size:after{content:'＋';font-size:1.1rem}
+#reader #size[aria-pressed=true]:after{content:'−'}
+#reader #original{font-size:.73rem}
+#pageScore .tracked{width:max(100%,420px)}
+}
+@media(max-width:500px){
+#reader .tools.top{display:grid;grid-template-columns:auto 1fr auto auto auto auto;gap:3px}
+#reader #leave{font-size:0;padding:5px 8px}
+#reader #leave:after{content:'✕';font-size:1rem}
+#reader #pageNo{width:3.1em}
+#reader .tools label{justify-content:center}
+#reader .pdfTitle{display:none}
+#reader .tools.top>*{min-height:36px}
+#reader{width:100%;height:99vh;max-height:99vh;max-width:100%}
+}
+@media(max-height:510px){
+#reader #pageSeek{height:24px}
+#pageTimeline{padding-bottom:0}
+#reader #pagePause{padding:3px 6px;font-size:.76rem;gap:3px 6px}
+#reader #pagePause button{min-height:32px;padding:4px 7px;font-size:.76rem}
+#reader .tools{padding:3px 5px}
+#reader .tools>*{min-height:32px}
+#reader .tools #pageMusic{max-width:25vw}
+#reader .tools #readingCue{min-width:0}
+#reader .tools #followPage{font-size:.74rem}
+}
+</style>
+<dialog id="reader" aria-label="Printed edition">
+  <div id="readerControls" role="region" aria-label="Page and playback controls" tabindex="-1">
+  <div class="tools top">
+    <button id="prevPage" aria-label="Previous page">←</button>
+    <label><span class="pdfTitle">PDF page</span><input id="pageNo" type="number" min="1" step="1" aria-label="PDF page"><span id="pageCount"></span></label>
+    <button id="nextPage" aria-label="Next page">→</button>
+    <strong id="folio" style="display:flex;align-items:center"></strong>
+    <button id="size" aria-pressed="false" aria-label="Enlarge page">Enlarge</button>
+    <a id="original" class="btn" target="_blank" rel="noopener" aria-label="Open this page in your PDF reader">PDF ↗</a>
+    <button id="leave" class="primary" aria-label="Close reader">Close reader</button>
+  </div>
+  <div class="tools audition">
+    <button id="holdPage" hidden aria-controls="pagePause" aria-keyshortcuts="Space">Pause</button>
+    <button class="play" id="readPlay">Play</button>
+    <select aria-label="Music on this page" id="pageMusic"></select>
+    <select aria-label="Reader playback speed" title="Playback speed" id="pageSpeed"></select>
+    <button id="followPage" aria-pressed="true" aria-label="Follow &amp; zoom">Follow &amp; zoom</button>
+    <button class="toggle" id="handSwitch" aria-pressed="true">Hands</button>
+    <div id="readingCue"></div>
+    <a id="openActivity" class="btn">Practice →</a>
+  </div>
+  <div id="pageTimeline" hidden>
+    <input type="range" id="pageSeek" min="0" max="1" value="0" step="0.001" aria-label="Playback position on this page">
+    <span id="pageTime"></span>
+  </div>
+  <div id="pagePause" hidden>
+    <div class="pauseDetails" role="status"><strong id="pagePosition"></strong><span id="pageNotes"></span></div>
+    <div class="pauseActions">
+      <button id="replayPageBar">Replay from bar</button>
+      <button id="copyPageLocation">Copy location</button>
+    </div>
+    <input id="pageLocation" readonly aria-label="Location to copy" hidden>
+  </div>
+  </div>
+  <div id="pageScore" aria-label="Listening exercise score" hidden></div>
+  <div id="pageHands" class="handGuide" hidden></div>
+  <div class="pageViews">
+    <button id="readPageText" aria-controls="pageTextContent" aria-expanded="false">Read page text</button>
+    <div id="pageTextContent" role="region" aria-label="Text from the printed page" tabindex="0" hidden>
+      <p>Selectable text from this printed page follows. Musical notation and diagram markings may appear only in the page image.</p>
+      <p id="printedScoreHelp" hidden></p>
+      <p id="pageTranscript"></p>
+    </div>
+    <div class="spread" role="region" aria-label="Printed page" tabindex="0"><div id="sheet">
+      <div id="paper"><img alt="Printed page"><div class="lights" aria-hidden="true"></div></div>
+      <img id="remainder" alt="" aria-hidden="true" hidden>
+      <div id="inlay" hidden></div>
+    </div></div>
+  </div>
+</dialog>
+
+<script src="reader.js?v=3f0fd59c42edaf1e"></script>
+</body></html>

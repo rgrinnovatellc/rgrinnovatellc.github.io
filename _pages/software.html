@@ -18,11 +18,13 @@ image: /images/Uddhav.jpg
     <h2 class="section-heading">Music education</h2>
 
     <div class="resource-stack">
-        <article class="resource-card surface-panel">
+        <article id="piano-course" class="resource-card surface-panel">
             <h3>Piano Course</h3>
-            <p>Follow 70 lessons from the first notes to independent hands. Read the 232-page textbook, hear the examples and practice the 20 original reading studies on desktop or Android.</p>
+            <p>Try eight free lessons from the 70-lesson course. Play two original reading studies and follow along with the 19-page textbook excerpt.</p>
             <p><a href="{{ '/software/piano/overview.html' | relative_url }}">Explore the course</a> · <a href="{{ '/software/piano/introduction/index.html' | relative_url }}">Try eight free lessons</a></p>
-            <p><a href="{{ '/software/piano/' | relative_url }}">Open the complete practice player</a> · <a href="{{ '/software/piano/Piano-Course.apk' | relative_url }}?v=78e8a83bc496c6c4">Download the Android app (144.6 MB)</a></p>
+            {% if site.data.piano_course.checkout_url and site.data.piano_course.checkout_url != empty %}
+            <p><a href="{{ site.data.piano_course.checkout_url | escape }}">Get the complete course</a></p>
+            {% endif %}
         </article>
     </div>
 </section>
