@@ -12,6 +12,11 @@ PIANO_SHA256 := 19c45aa802841291f33826f953d2d7e3018ec169f8150adae562be2c07b5ec1c
 PIANO_URL := https://github.com/rgrinnovatellc/rgrinnovatellc.github.io/releases/download/$(PIANO_RELEASE)/piano-course-web.tar.gz
 PIANO_STAMP := software/piano/.release-$(PIANO_SHA256)
 
+BOOK_RELEASE := knowledgebase-web-2026-12-05.1
+BOOK_SHA256 := fbe7caaa2fdae42ef1be6ea1ab52d0ff48ca3056473142df0059f19dcfb1c2ea
+BOOK_URL := https://github.com/rgrinnovatellc/rgrinnovatellc.github.io/releases/download/$(BOOK_RELEASE)/knowledgebase-html.zip
+BOOK_STAMP := blogs/knowledgebase/.release-$(BOOK_SHA256)
+
 LINK_WORKFLOW := .github/workflows/link-check.yml
 PAGES_WORKFLOW := .github/workflows/jekyll.yml
 PAGES_REPOS ?= rgrinnovatellc/rgrinnovatellc.github.io uddhavpgautam/uddhavpgautam.github.io
@@ -62,10 +67,18 @@ $(PIANO_STAMP):
 		test -s "$$work/player/index.html"; \
 		mkdir -p "$(@D)"; rsync -a --delete "$$work/player/" "$(@D)/"; touch "$@"
 
-serve: $(PIANO_STAMP)
+# Both mirrors serve the same checked browser distribution at this stable URL.
+$(BOOK_STAMP):
+	@set -eu; work=$$(mktemp -d); trap 'rm -rf "$$work"' EXIT; \
+		curl --fail --location --silent --show-error --retry 3 "$(BOOK_URL)" -o "$$work/book.zip"; \
+		printf '%s  %s\n' "$(BOOK_SHA256)" "$$work/book.zip" | sha256sum --check --status; \
+		unzip -q "$$work/book.zip" -d "$$work/book"; test -s "$$work/book/index.html"; \
+		mkdir -p "$(@D)"; rsync -a --delete "$$work/book/" "$(@D)/"; touch "$@"
+
+serve: $(PIANO_STAMP) $(BOOK_STAMP)
 	$(BUNDLE_EXEC) rake serve
 
-build: $(PIANO_STAMP)
+build: $(PIANO_STAMP) $(BOOK_STAMP)
 	$(BUNDLE_EXEC) jekyll clean
 	$(BUNDLE_EXEC) jekyll build $(JEKYLL_BUILD_ARGS)
 
