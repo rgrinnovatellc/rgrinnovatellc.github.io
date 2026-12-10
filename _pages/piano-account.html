@@ -1,0 +1,32 @@
+---
+layout: piano-reader
+hide_edit_toolbar: true
+piano_reader: true
+title: Piano Course account and access
+permalink: /piano/account/
+description: "Free lessons, shared course access and support for Piano Course by RGR Innovate LLC."
+---
+<section class="page-hero surface-panel utility-hero" data-piano-release-state="{{ site.data.piano_access.status }}">
+  <p class="eyebrow">RGR Innovate LLC · Piano Course</p>
+  <h1>Learn at your piano</h1>
+  <p class="hero-lead">Start with eight free lessons, two original reading studies and the 19-page textbook excerpt. No course account is needed for the introduction.</p>
+  <p><a href="{{ '/software/piano/introduction/index.html' | relative_url }}">Open the free introduction</a> · <a href="{{ '/software/piano/overview.html' | relative_url }}">Explore the complete course</a></p>
+</section>
+<section class="page-section"><div class="surface-panel utility-card">
+  <h2>One course account for the website and Android</h2>
+  <p>The complete course uses the same verified-email course account on the website and in the Android app. An eligible Full Course purchase through either channel unlocks both. Use the same course email each time; a Google Play account and a course account are separate accounts.</p>
+  <p>Piano Course welcomes learners with adult support where needed. Online accounts, purchases and full-course downloads are managed by an adult using their own email address. Do not enter a child's email, name, date of birth or other personal information. Children can use the free lessons and an adult's already-downloaded course without creating an account.</p>
+  {% if site.data.piano_access.status == 'ready' %}
+  <p><a id="piano-account-portal" href="{{ site.data.piano_access.account_url | escape }}">Sign in to your course account</a></p>
+  <p>The website checkout shows its one-time price before payment. Android purchases use Google Play's displayed regional price. Sign in and restore existing access before purchasing again.</p>
+  {% else %}
+  <p><strong>Purchases are not open yet.</strong> The connected service and paid release are being prepared. The free introduction is available now.</p>
+  {% endif %}
+  {% if site.data.piano_access.play_url %}<p><a id="piano-play-listing" href="{{ site.data.piano_access.play_url | escape }}">Piano Course on Google Play</a></p>{% endif %}
+  <p>After a verified download, the full Android course can be used offline. Practice marks stay on the device; they do not automatically synchronize through the course account.</p>
+</div></section>
+<section class="page-section"><div class="surface-panel utility-card">
+  <h2>Help with access</h2>
+  <p>For purchase or account help, contact RGR Innovate LLC at <a href="mailto:rgrinnovatellc@gmail.com">rgrinnovatellc@gmail.com</a>. Include the course email and purchase provider if relevant. Never send passwords, sign-in codes or complete payment details.</p>
+  <p><a href="{{ '/privacy/piano-course/' | relative_url }}">Piano Course privacy</a> · <a href="{{ '/piano/delete-account/' | relative_url }}">Delete a course account</a></p>
+</div></section>

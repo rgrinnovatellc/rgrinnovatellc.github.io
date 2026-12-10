@@ -11,7 +11,6 @@ from zipfile import ZipFile
 
 
 EXCERPT = "Piano-Textbook-Excerpt.pdf"
-EXCERPT_SHA256 = "a38579e775cc789b948087a45dd70567bf8b7c7a2eeab17d4e9de46939c48be9"
 SAMPLE_ZIP = "Piano-Course-Introduction.zip"
 BUY = "Get the complete course"
 PRIVATE_DOWNLOADS = {"Piano-Course-Complete.zip", "Piano-Course.apk", "Piano-Course.html", "Piano-practice-pack.zip",
@@ -70,6 +69,10 @@ class Links(HTMLParser):
 
 def check_publication(directory, baseurl):
     release = json.loads(Path("_data/piano_course.json").read_text())
+    access = json.loads(Path("_data/piano_access.json").read_text())
+    excerpt_sha256 = access["excerpt_sha256"]
+    require(re.fullmatch(r"[a-f0-9]{64}", excerpt_sha256), "Missing approved excerpt digest.")
+    require(access["release_sha256"] == release["archive_sha256"], "Course and access releases differ.")
     require(release.get("mode") == "introduction", "Only the introduction release may be published.")
     course = directory / "software/piano"
     files = sorted(path for path in course.rglob("*") if path.is_file())
@@ -82,7 +85,7 @@ def check_publication(directory, baseurl):
     require(pdfs == allowed_pdfs, "Only the excerpt and its introduction reader alias may be published.")
     for path in pdfs:
         with (course / path).open("rb") as stream:
-            require(hashlib.file_digest(stream, "sha256").hexdigest() == EXCERPT_SHA256, "Unexpected public piano PDF.")
+            require(hashlib.file_digest(stream, "sha256").hexdigest() == excerpt_sha256, "Unexpected public piano PDF.")
     archives = {path.relative_to(course).as_posix() for path in files
                 if path.suffix.lower() in {".zip", ".gz", ".zst", ".tar", ".apk", ".aab", ".7z", ".xz"}}
     require(archives == {SAMPLE_ZIP}, "Unexpected downloadable course package.")
@@ -93,7 +96,7 @@ def check_publication(directory, baseurl):
         excerpts = [name for name in names if name.suffix.lower() == ".pdf"]
         require(excerpts == [Path("Piano-Introduction") / EXCERPT], "The introduction ZIP must contain one excerpt PDF.")
         with package.open(excerpts[0].as_posix()) as stream:
-            require(hashlib.file_digest(stream, "sha256").hexdigest() == EXCERPT_SHA256, "Unexpected PDF in the introduction ZIP.")
+            require(hashlib.file_digest(stream, "sha256").hexdigest() == excerpt_sha256, "Unexpected PDF in the introduction ZIP.")
     data = (course / "introduction/data.js").read_text()
     require(data.startswith("window.COURSE="), "The introduction player is missing its course data.")
     sample, _ = json.JSONDecoder().raw_decode(data.removeprefix("window.COURSE="))
@@ -115,13 +118,45 @@ def check_publication(directory, baseurl):
     require([href for href, text, ident in overview if text.strip() == BUY or ident == "course-checkout"] ==
             ([portal] if portal else []), "The sample overview has an inconsistent purchase link.")
     card = Links(directory / "software/index.html", card=True).links
-    require(len(card) == (3 if portal else 2), "The public course card has unexpected links.")
+    require(len(card) == (4 if portal else 3), "The public course card has unexpected links.")
     expected_paths = ["overview.html", "introduction/index.html"]
     for (href, _, _), name in zip(card, expected_paths):
         require(href == baseurl.rstrip("/") + "/software/piano/" + name,
                 "The software page must link to this site's course overview and free lessons.")
     require([href for href, text, _ in card if text.strip() == BUY] == ([portal] if portal else []),
             "The software page and introduction must use the same course portal.")
+    prefix = baseurl.rstrip("/")
+    require(card[2][0] == prefix + "/piano/account/", "The course card must link to course access.")
+    account = directory / "piano/account/index.html"
+    deletion = directory / "piano/delete-account/index.html"
+    privacy = directory / "privacy/piano-course/index.html"
+    for path in (account, deletion, privacy):
+        require(path.is_file(), "Missing Piano account, deletion or privacy page.")
+        require("rgrinnovatellc@gmail.com" in path.read_text(), "Missing publisher contact.")
+        require('class="edit-page-toolbar"' not in path.read_text(), "Author toolbar must not cover Piano reader pages.")
+        require('class="piano-reader"' in path.read_text(), "Piano reader pages need their contrast and focus styles.")
+    account_links = Links(account).links
+    deletion_links = Links(deletion).links
+    require([href for href, _, ident in account_links if ident == "piano-account-portal"] ==
+            ([access["account_url"]] if access["account_url"] else []), "Unexpected account portal.")
+    require([href for href, _, ident in deletion_links if ident == "piano-delete-portal"] ==
+            ([access["deletion_url"]] if access["deletion_url"] else []), "Unexpected deletion portal.")
+    require([href for href, _, ident in account_links if ident == "piano-play-listing"] ==
+            ([access["play_url"]] if access["play_url"] else []), "Unexpected Play listing.")
+    require(all(prefix + path in [href for href, _, _ in account_links]
+                for path in ("/privacy/piano-course/", "/piano/delete-account/")),
+            "Missing Piano privacy or deletion navigation.")
+    if access["status"] == "preview":
+        require(not portal and not access["account_url"] and not access["deletion_url"] and not access["play_url"],
+                "Preview release must not enable purchases, sign-in or a Play listing.")
+        require("Purchases are not open yet." in account.read_text()
+                and 'data-piano-release-state="preview"' in privacy.read_text(),
+                "Preview must explain that accounts and the connected privacy policy are not ready.")
+    else:
+        require(access["status"] == "ready" and portal == access["account_url"], "Invalid live release status.")
+        require(access["deletion_url"] == portal.rstrip("/") + "/delete-account", "Deletion must use the shared service.")
+        require('data-piano-release-state="ready"' in privacy.read_text(), "Live release needs its approved policy.")
+    print("Public introduction, shared-account links, privacy status and deletion navigation verified.")
 
 
 if __name__ == "__main__":

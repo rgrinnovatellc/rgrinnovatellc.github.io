@@ -76,7 +76,7 @@ const Sound=(()=>{
       if(ticket!==serial)return;
       on=ac.currentTime;
       off=tone({m},on,ended?.22:8,buf);
-    }).catch(fail);
+    }).catch(e=>{if(ticket===serial)fail(e);});
     return ()=>{
       ended=true;
       if(off)setTimeout(()=>{if(voices.has(off))off();},Math.max(0,140-(ac.currentTime-on)*1000));

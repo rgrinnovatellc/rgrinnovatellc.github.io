@@ -1,0 +1,12 @@
+---
+layout: gridlay
+---
+<style>
+  .piano-reader .eyebrow { color: var(--text-primary); }
+  .piano-reader a:focus-visible { outline: 3px solid currentColor; outline-offset: 4px; border-radius: 2px; }
+  html[data-theme="dark"] .piano-reader-page .navbar.navbar-expand-sm .navbar-toggler .navbar-toggler-icon {
+    filter: none;
+  }
+  .piano-reader-page .navbar-toggler:focus-visible { outline: 3px solid var(--text-primary); outline-offset: 3px; }
+</style>
+<div class="piano-reader">{{ content }}</div>

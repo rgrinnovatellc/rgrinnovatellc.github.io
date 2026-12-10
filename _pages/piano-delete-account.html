@@ -1,0 +1,26 @@
+---
+layout: piano-reader
+hide_edit_toolbar: true
+piano_reader: true
+title: Delete a Piano Course account
+permalink: /piano/delete-account/
+description: "Account deletion and local practice data information for Piano Course by RGR Innovate LLC."
+---
+<section class="page-hero surface-panel utility-hero" data-piano-release-state="{{ site.data.piano_access.status }}">
+  <p class="eyebrow">RGR Innovate LLC · Piano Course</p><h1>Delete a course account</h1>
+  {% if site.data.piano_access.status == 'ready' %}
+  <p class="hero-lead">Use the secure deletion page without installing the app. Verify the account email and confirm DELETE.</p>
+  <p><a id="piano-delete-portal" href="{{ site.data.piano_access.deletion_url | escape }}">Open account deletion</a></p>
+  {% else %}
+  <p class="hero-lead">The connected account service is not open yet. The free introduction does not create a course account.</p>
+  <p>For questions about information already sent to support, contact <a href="mailto:rgrinnovatellc@gmail.com">rgrinnovatellc@gmail.com</a>. Do not send passwords or sign-in codes.</p>
+  {% endif %}
+</section>
+<section class="page-section"><div class="surface-panel utility-card">
+  <h2>What deletion means</h2>
+  <p>{% if site.data.piano_access.status == 'ready' %}Account deletion is also available from Course access in the Android app.{% else %}When the connected service opens, account deletion will also be available from Course access in the Android app.{% endif %} Deletion removes the course account and its associated sessions and access records. It permanently ends that account's paid access and does not request a refund from Google Play or Stripe. A previous Play purchase cannot be attached to a newly created course account after deletion; contact support first if you need help preserving access.</p>
+  <p>The service retains a purchase-token hash and limited transaction bookkeeping to prevent reuse of a deleted Play purchase. {% if site.data.piano_access.status == 'ready' %}The Piano Course privacy policy explains the applicable retention period and service-provider records.{% else %}The published Piano Course privacy policy must explain the applicable retention period and service-provider records before accounts open.{% endif %}</p>
+  <h2>Remove practice data and downloaded files</h2>
+  <p>Clearing the app's storage or uninstalling removes its local practice history. Successful deletion in the app removes its private full-course download on that device. Remote deletion stops server access and new downloads; content already downloaded on another offline device can remain there. Sign out or clear app storage on each device. Delete any exported files from the locations where you saved them.</p>
+  <p><a href="{{ '/privacy/piano-course/' | relative_url }}">Read Piano Course privacy information</a> · <a href="{{ '/piano/account/' | relative_url }}">Return to course access</a></p>
+</div></section>

@@ -20,7 +20,7 @@
 
 {% capture edit_github_url %}https://github.com/{{ edit_github_repo }}/edit/{{ edit_github_branch }}/{{ edit_source_target }}{% endcapture %}
 
-{% if edit_source_target != '' %}
+{% if edit_source_target != '' and page.hide_edit_toolbar != true %}
 <aside class="edit-page-toolbar" data-edit-page-source-path="{{ edit_source_path | escape }}" data-github-edit-source-path="{{ edit_source_target | strip | escape }}">
   <div class="edit-page-toolbar-inner" role="group" aria-label="Content editing tools">
     <a

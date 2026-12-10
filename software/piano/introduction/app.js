@@ -576,7 +576,9 @@ function library(){
     '<div><h3>Study 15</h3><p>Follow the two moving lines. Keep a note down while the other hand changes.</p>'+
       demoVideo('Study-15-Demo.mp4','Study 15 with moving fingers')+'<a class="btn" href="#study/15">Practice Study 15</a></div></div></section>'+
     panel('How listening works','<p>Use Pause or the space bar to freeze a passage. Drag the slider to another spot. Choose Copy location to share the exact measure, notes and speed. Use Slower to take one step down, or choose a speed from 0.25× to 1.25×. Choose 1× for the written tempo. Choose Ear only for a listening challenge. Answer, then replay with the score and moving keys. In Try the notes, play each group in order. You can tap chord tones separately.</p><p>Try the notes checks pitch order. Tap rhythm compares the time between attacks using your first tap as the start. A chord needs just one tap. Neither exercise measures held lengths, tone, physical comfort or playing on another instrument. Use your ears or a teacher for those. Stop if a movement hurts. These are practice models with simplified dynamics and releases.</p><p>On a computer, use A W S E D F T G Y H U J K to play chromatic steps. Hold Shift for the next octave. Open Computer keys under the keyboard to check the starting pitch and range. Use Space on the rhythm pad. Practice marks stay in this browser or app. Clearing its storage removes them. In the downloaded course or installed Android app, practice works offline. The website loads practice files as you use them.</p><p>Finger numbers run from 1 (thumb) to 5 (little finger) on each hand. The lit fingers identify which to use. Tap the moving hands for a still view. Tap again to animate. Use the motion to identify fingers. Find a comfortable wrist position and spacing at your own keyboard. Printed fingers match the score. Suggested fingers are one option. Release and move instead of holding a reach. For smaller versions of Studies 17 and 20, open tracks 09 and 10 in Songs.</p>')+
-    details('Privacy policy','<p>The downloaded Piano Course and the installed Android app work offline. On the website, your browser requests the pages and practice files you open. The course uses no account, microphone, ads or analytics. It saves your practice marks, last lesson and preferences in this browser or app. On Android it also saves your place when you leave an activity. The course keeps this information on your device. Clearing the app’s storage or the browser’s site data removes it.</p>'+
+    details('Privacy policy',(window.HOSTED_DEMOS ?
+      '<p>Your account grants access to this web course. Your browser requests the pages and practice files you open. The player saves your practice marks, last lesson and preferences in this browser. Clearing its site data removes them. It uses no microphone.</p>' :
+      '<p>The downloaded Piano Course and the installed Android app work offline. On the website, your browser requests the pages and practice files you open. The course uses no account, microphone, ads or analytics. It saves your practice marks, last lesson and preferences in this browser or app. On Android it also saves your place when you leave an activity. The course keeps this information on your device. Clearing the app’s storage or the browser’s site data removes it.</p>')+
       '<p>Opening a PDF gives your chosen reader access to that book. Export practice marks writes only completed activities and practice dates. Import reads the file you select. Saving the practice pack writes a copy to the destination you choose. Files you save stay there until you remove them. Copy location puts the displayed practice details on your clipboard. External links open outside the course. Your browser, PDF reader and file service use their own privacy settings.</p>'+
       '<p>For privacy inquiries, write to rgrinnovatellc@gmail.com.</p>','privacyPolicy')+
     details('Sound, type & credits','<p>Salamander Grand Piano by Alexander Holm, '+ext('https://sfzinstruments.github.io/pianos/salamander/','instrument source')+', '+ext('https://creativecommons.org/licenses/by/3.0/','CC BY 3.0')+'. MP3 files via '+ext('https://tonejs.github.io/audio/salamander/C4.mp3','Tone.js')+'. Playback adjusts pitch by up to three semitones with fine tuning, volume and releases.</p><p>Gentium Book Plus by SIL International.</p>'+details('3D hand model license','<div style="white-space:pre-wrap">'+esc(window.HAND_LICENSE)+'</div>')+details('Font license','<div style="white-space:pre-wrap">'+esc(window.FONT_LICENSE)+'</div>')+'<p>© '+C.meta.year+' '+esc(C.meta.copyright_holder)+'</p>','assetCredits');
@@ -815,7 +817,7 @@ function showPause(){
     const field=panel.querySelector('textarea');
     field.hidden=true;
     field.value=[name,score?.version==='chords'?(everyBeat?'Every beat':'As written'):'',point.position,point.notes,
-      'Speed '+pauseState.speed+'×',location.hash].filter(Boolean).join(' · ');
+      'Speed '+speed+'×',location.hash].filter(Boolean).join(' · ');
   }
 }
 function holdPlayback(){
@@ -863,7 +865,7 @@ function setSpeed(value){
   if(!$('#speed'))return;
   if(+$('#speed').value!==speed)$('#speed').value=String(speed);
   speedInfo();
-  if(pauseState)updateSeek(playhead);
+  if(pauseState){updateSeek(playhead);showPause();}
   else if(playing)restartPlayback();
   else{
     if(rhythm)endRhythm();
