@@ -88,7 +88,7 @@ current_projects:
       - "Hardened the eBPF interpreter that runs the rules (step limit, memory checks, divide-by-zero fix): no crash in 146.9M host-side fuzzing executions; deciding one event takes about 0.3 ms"
 
   - name: "Android 17 JobScheduler: its reports of why jobs wait can be wrong while its scheduling is right"
-    status: "Lost Boundaries (in preparation, IEEE TMC); Correct Decisions (under review, ACM HotMobile 2027)"
+    status: "Correct Decisions (accepted, ACM HotMobile 2027); Lost Boundaries (in preparation, IEEE TMC)"
     public: false
     artifact:
       label: "Artifact (GitHub)"
@@ -99,7 +99,7 @@ current_projects:
       - "Traced the cause: two wait conditions reported under one reason share one start time; the second to start waiting overwrites it, and the first to finish deletes it — so later waits are measured from the wrong moment, even from the job's creation"
       - "Proved that two different wait histories can leave identical stored data, so no change to the calculation alone can report both correctly"
       - "Explained why the error goes unnoticed: scheduling never reads the reported durations, so it stays correct, and none of the 7 upstream tests for this report checks the duration of a shared reason"
-      - "Proposed a 4-part test format (property, history, observations, assertion) to catch such errors"
+      - "Specified claim-to-check records (property, history, query timing, assertion) to catch both decreases and ongoing-wait omissions, and reported the bugs upstream (Android issue 585081168)"
       - "Built a one-commit fix: on both repaired emulator images, neither the ranking reversal nor the reported decrease reappeared"
 
   - name: "AIE Verification: approving AI-written code and software releases"

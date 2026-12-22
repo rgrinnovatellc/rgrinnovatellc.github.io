@@ -2,7 +2,7 @@
 layout: gridlay
 title: Privacy Policy
 permalink: /privacy/
-last_modified_at: 2026-04-17
+last_modified_at: 2026-12-22
 description: "Privacy information for Android applications developed by RGR Innovate LLC."
 ---
 
@@ -15,7 +15,7 @@ description: "Privacy information for Android applications developed by RGR Inno
 <section class="page-section utility-grid">
     <div class="surface-panel utility-card">
         <span class="signal-label">Last updated</span>
-        <strong>April 17, 2026</strong>
+        <strong>December 22, 2026</strong>
         <p>This general Privacy Policy applies to the applications described below. Piano Course is covered separately by <a href="{{ '/privacy/piano-course/' | relative_url }}">Piano Course privacy information</a>; this general policy does not describe its connected accounts or purchases.</p>
     </div>
 
@@ -28,30 +28,31 @@ description: "Privacy information for Android applications developed by RGR Inno
 
 <section class="page-section">
     <div class="surface-panel utility-card">
-        <p class="eyebrow">SmartConvert</p>
-        <h2 class="section-heading">Information Collection</h2>
-        <p>SmartConvert does not automatically collect, store, transmit, or otherwise disclose personal information. The application operates locally on your device and does not include advertising, analytics, crash reporting, or third-party tracking services.</p>
+        <p class="eyebrow">Smart Convert</p>
+        <h2 class="section-heading">Information Collection and Optional ARCore Measurement</h2>
+        <p>RGR Innovate LLC provides Smart Convert (<code>com.rgrinnovatellc.smartconvert</code>). The app converts images, units, numbers, and colors on your device without creating an account and without serving ads. RGR Innovate LLC does not receive your images or room measurements.</p>
+        <p><strong>Optional Room Measure (Google Play Services for AR / ARCore):</strong> Room Measure uses your camera and Google Play Services for AR (ARCore) to track local surfaces and measure the distance between points you place. Google's ARCore disclosure explains that the service collects an identifier associated with your Google account when signed in, or a device identifier otherwise, along with performance diagnostics and information about the AR features used, for analytics and to improve the service. Smart Convert does not enable Cloud Anchors or the Geospatial API, and you can use all other tools without starting Room Measure. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a> and <a href="https://support.google.com/ar?p=how-google-play-services-for-ar-handles-your-data" target="_blank" rel="noopener noreferrer">How Google Play Services for AR handles your data</a>.</p>
     </div>
 </section>
 
 <section class="page-section split-grid utility-sections">
     <div class="surface-panel utility-card">
-        <p class="eyebrow">SmartConvert — Permissions</p>
-        <h2 class="section-heading">Permissions and Device Access</h2>
+        <p class="eyebrow">Smart Convert — Permissions</p>
+        <h2 class="section-heading">Camera and Files</h2>
         <ul class="compact-list">
-            <li><strong>Camera:</strong> Access is used only when you choose to capture a photo for image conversion or use optional ARCore room measurement. Images and measurement data remain on your device and are not uploaded for processing.</li>
-            <li><strong>Storage/Files:</strong> Access is used only to read images you select and to save exported files to locations you choose.</li>
+            <li><strong>Camera:</strong> Access is used only when you choose to capture a photo for image conversion or use optional Room Measure (ARCore). If you take a photo, the camera writes a temporary file in the app's cache. Images and room measurements are not sent to RGR Innovate LLC.</li>
+            <li><strong>Storage/Files:</strong> If you select a photo, Smart Convert reads it through the Android photo picker. You choose where to save each export through Android's document picker. If you choose a cloud storage provider, that provider handles the transfer under its own terms.</li>
         </ul>
     </div>
 
     <div class="surface-panel utility-card">
-        <p class="eyebrow">SmartConvert — Local Processing</p>
-        <h2 class="section-heading">Local Processing and Storage</h2>
+        <p class="eyebrow">Smart Convert — Local Storage</p>
+        <h2 class="section-heading">Stored Settings and Local Processing</h2>
         <ul class="compact-list">
-            <li>Image processing, unit conversion, color conversion, and measurement calculations are performed locally on your device.</li>
-            <li>Files, images, and measurement data are not transmitted over the network for processing.</li>
-            <li>Temporary camera capture files may be stored in the app cache directory and remain subject to standard Android cache management.</li>
-            <li>Exported files are saved only to the destination you choose.</li>
+            <li>Image conversion, unit and number conversion, color conversion, and screen-ruler calculations run locally on your device.</li>
+            <li>The app stores unit selections, recent unit values, and screen-ruler preferences and calibration in its private Android storage.</li>
+            <li>Clear app storage in Android Settings to remove stored preferences and cached camera files, and delete saved exports through the storage provider you selected.</li>
+            <li>Google manages data collected by Google Play Services for AR under Google's Privacy Policy.</li>
         </ul>
     </div>
 </section>
@@ -60,7 +61,7 @@ description: "Privacy information for Android applications developed by RGR Inno
     <div class="surface-panel utility-card">
         <p class="eyebrow">Passport &amp; ID Photo Studio</p>
         <h2 class="section-heading">Dedicated App Policy</h2>
-        <p>Passport &amp; ID Photo Studio has a dedicated privacy page because it is a paid application distributed through Google Play and includes app-specific billing and support details.</p>
+        <p>Passport &amp; ID Photo Studio has a dedicated privacy page covering on-device photo processing, Google ML Kit diagnostics and usage metrics, Google Play billing (where applicable), and support details.</p>
         <p><a href="{{ site.baseurl }}/privacy/passport-photo-maker/">Read the Passport &amp; ID Photo Studio Privacy Policy</a></p>
     </div>
 </section>

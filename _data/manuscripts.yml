@@ -1,22 +1,7 @@
 # Manuscripts — kept identical to the resume's Publications section
-# (cv/Resume_UddhavGautam.tex). Group values: "Under review" | "In preparation".
+# (cv/Resume_UddhavGautam.tex). Group value: "In preparation".
 # Artifact links are listed only where the resume lists them.
-# public: false -> hidden on the site (double-anonymous review / in preparation). Flip after the decision.
-
-- public: false
-  group: "Under review"
-  authors: "Uddhav P. Gautam et al."
-  title: "Correct Decisions, Incorrect Diagnostic Reports"
-  venue: "ACM HotMobile 2027"
-  artifact:
-    label: "Artifact (GitHub)"
-    url: "https://github.com/rgrinnovatellc/CorrectDecisions"
-
-- public: false
-  group: "Under review"
-  authors: "Sahil Dudani, Uddhav P. Gautam, et al."
-  title: "FAIR-ARIA: Forensic Activity Indexing for Review Using Sensor-First Analysis of Smart-Glasses Artifacts"
-  venue: "ACM HotMobile"
+# public: false -> hidden on the site while in preparation.
 
 - public: false
   group: "In preparation"

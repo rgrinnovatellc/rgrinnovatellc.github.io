@@ -151,14 +151,14 @@ A decade building and leading production software, now with systems-and-security
 \end{itemize}
 
 \project{Android 17 JobScheduler}{: its reports of why jobs wait can be wrong while its scheduling is right}{}
-\subitemnote{Lost Boundaries (in preparation, IEEE TMC); Correct Decisions (under review, ACM HotMobile '27)}
+\subitemnote{Correct Decisions (accepted, ACM HotMobile '27); Lost Boundaries (in preparation, IEEE TMC)}
 \begin{itemize}[leftmargin=3em]
  \item Found that Android 17's report can show a job waiting longer than it has existed, and show a system policy (App Standby) holding the job longer than the app's own requested delay --- pointing a developer at the wrong cause (30 of 30 qualifying emulator attempts)
  \item Showed the reported wait shrinking by over 8\,s while the job kept waiting --- a decrease no correct count can produce (2 of 2 emulator boots)
  \item Traced the cause: two wait conditions reported under one reason share one start time; the second to start waiting overwrites it, and the first to finish deletes it --- so later waits are measured from the wrong moment, even from the job's creation
  \item Proved that two different wait histories can leave identical stored data, so no change to the calculation alone can report both correctly
  \item Explained why the error goes unnoticed: scheduling never reads the reported durations, so it stays correct, and none of the 7 upstream tests for this report checks the duration of a shared reason
- \item Proposed a 4-part test format (property, history, observations, assertion) to catch such errors
+ \item Specified claim-to-check records (property, history, query timing, assertion) to catch both decreases and ongoing-wait omissions, and reported the bugs upstream (Android issue 585081168)
  \item Built a one-commit fix: on both repaired emulator images, neither the ranking reversal nor the reported~decrease~reappeared
 \end{itemize}
 
@@ -306,6 +306,10 @@ Founder and sole developer, RGR Innovate LLC (2024 -- Present): 3 free, ad-free 
 \cvsection{Publications}
 \thread{Peer-Reviewed Publications}
 \begin{itemize}\refsize
+ \item \textbf{Uddhav P. Gautam}, Bishnu Bidari, Sajjan Lamichhane, Sahil Dudani, Randy Marchany,
+ and Haining Wang. ``Correct Decisions, Incorrect Diagnostic Reports.''
+ \textit{ACM International Workshop on Mobile Computing Systems and Applications (HotMobile)},
+ Feb.~2027 (to appear). \href{https://github.com/rgrinnovatellc/CorrectDecisions}{Artifact}
  \item Milo Craun, Khizar Hussain, \textbf{Uddhav P. Gautam},
  et al.\ ``Eliminating eBPF Tracing Overhead
  on Untraced Processes.'' \textit{ACM SIGCOMM Workshop on eBPF and Kernel Extensions}, 2024.
@@ -314,14 +318,6 @@ Founder and sole developer, RGR Innovate LLC (2024 -- Present): 3 free, ad-free 
  ``HELOT--Hunting Evil Life in Operational Technology.''
  \textit{IEEE~Transactions on Smart Grid}, vol.~14, no.~4, pp.~3058--3071, Jul.~2023.
  DOI: \href{https://doi.org/10.1109/TSG.2022.3222261}{10.1109/TSG.2022.3222261}
-\end{itemize}
-
-\thread{Manuscripts Under Review}
-\begin{itemize}\refsize
- \item \textbf{Uddhav P. Gautam} et al.\ ``Correct Decisions, Incorrect Diagnostic Reports.''
- \textit{ACM HotMobile 2027.} \href{https://github.com/rgrinnovatellc/CorrectDecisions}{Artifact}
- \item Sahil Dudani, \textbf{Uddhav P. Gautam}, et al.\ ``FAIR-ARIA: Forensic Activity Indexing for
- Review Using Sensor-First Analysis of Smart-Glasses Artifacts.'' \textit{ACM HotMobile.}
 \end{itemize}
 
 \thread{Manuscripts in Preparation}
