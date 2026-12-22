@@ -20,19 +20,23 @@ for source, entries in report["error_map"].items():
     for entry in entries:
         url = entry["url"]
         status = entry["status"]
-        if status.get("code") == 403 and url in known:
+        text = status.get("text", "")
+        if url in known and (status.get("code") == 403 or text == "Error (cached)"):
             challenged.add(url)
-        elif status.get("code") in (408, 500, 502, 503, 504):
+        elif status.get("code") in (408, 500, 502, 503, 504) or (
+            status.get("code") is None and ("HTTP/2 protocol error" in text or text.startswith("Network error:"))
+        ):
             retry_urls.add(url)
         else:
-            failures.append(f"{source}: {url} ({status['text']})")
-# Retry transient transport and server errors separately, with a small request.
+            failures.append(f"{source}: {url} ({text})")
+# Retry transient transport and server errors separately, with a small HTTP/1.1 request.
 for url in sorted(retry_urls):
     with NamedTemporaryFile() as body:
         retry = subprocess.run(
-            ["curl", "--ipv4", "--silent", "--show-error", "--location", "--max-redirs", "20",
-             "--proto", "=http,https", "--proto-redir", "=http,https", "--connect-timeout", "8",
-             "--max-time", "25", "--retry", "2", "--retry-max-time", "55", "--range", "0-1023", "--output", body.name,
+            ["curl", "--ipv4", "--http1.1", "--silent", "--show-error", "--location", "--max-redirs", "20",
+             "--proto", "=http,https", "--proto-redir", "=http,https", "--connect-timeout", "15",
+             "--max-time", "30", "--retry", "3", "--retry-delay", "3", "--retry-all-errors",
+             "--retry-max-time", "90", "--range", "0-1023", "--output", body.name,
              "--write-out", "%{http_code}", "--", url],
             capture_output=True, text=True,
         )

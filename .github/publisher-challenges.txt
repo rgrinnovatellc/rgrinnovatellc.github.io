@@ -8,7 +8,9 @@ https://docs.nordicsemi.com/r/bundle/ps_nrf52840/page/uicr.html
 https://docs.nordicsemi.com/r/bundle/ug_nrf_cltools/page/ug/cltools/nrf_nrfjprogexe.html
 https://eprint.iacr.org/2004/199
 https://eprint.iacr.org/2010/264
+https://khu.elsevierpure.com/en/publications/flex-flexible-linked-execution-for-real-time-embedded-hotpatching/
 https://leginfo.legislature.ca.gov/faces/codes_displayText.xhtml?lawCode=CIV&division=3.&title=1.81.26.&part=4.&chapter=&article=
+https://misra.org.uk/misra-c/
 https://mitpress.mit.edu/9780262032704/
 https://www.acm.org/publications/policies/artifact-review-and-badging-current
 https://www.ams.org/journals/tran/1953-074-02/S0002-9947-1953-0053041-6/S0002-9947-1953-0053041-6.pdf

@@ -58,6 +58,7 @@ jobs:
             --exclude "^https://sigops\.org/"
             --exclude "^https://www\.sigmobile\.org/"
             --exclude "^https://www\.asplos-conference\.org/"
+            --exclude "^https://www\.andrew\.cmu\.edu/course/18-330/2025s/reading/shannon1949\.pdf$"
             --exclude "^http://www\.w3\.org/2005/Atom"
             --exclude "^http://www\.sitemaps\.org/"
             --exclude "\.git$"
